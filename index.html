@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pro Sub-$10 Stock Scanner</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #070b14;
+    color: #e5e7eb;
+}
+
+header {
+    padding: 20px;
+    background: #0b1220;
+    border-bottom: 1px solid #1f2a44;
+}
+
+h1 {
+    margin: 0;
+    color: #38bdf8;
+}
+
+.container {
+    padding: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    background: #111827;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.card {
+    background: #0f172a;
+    border: 1px solid #1f2a44;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: #111c33;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticker {
+    font-size: 18px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.price {
+    color: #34d399;
+}
+
+.tags {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.score {
+    font-size: 12px;
+    color: #fbbf24;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #38bdf8;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.small {
+    font-size: 12px;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔥 Pro Sub-$10 Momentum Scanner</h1>
+    <div class="small">Filter, scan, and copy tickers for Webull</div>
+</header>
+
+<div class="container">
+
+<input type="text" id="search" placeholder="Search ticker or sector (e.g. biotech, AI, defense)">
+
+<button onclick="copyVisible()">📋 Copy Visible Tickers</button>
+
+<div id="list" class="grid">
+
+<div class="card" data-ticker="EOSE biotech energy storage">
+<div class="row">
+<div class="ticker">EOSE</div>
+<div class="price">$6.40</div>
+</div>
+<div class="tags">Energy Storage • High Volatility</div>
+<div class="score">Momentum Score: 82/100</div>
+</div>
+
+<div class="card" data-ticker="ADMA biotech healthcare plasma">
+<div class="row">
+<div class="ticker">ADMA</div>
+<div class="price">$8.90</div>
+</div>
+<div class="tags">Biotech • Plasma Therapy</div>
+<div class="score">Momentum Score: 78/100</div>
+</div>
+
+<div class="card" data-ticker="RCAT drone defense military UAV">
+<div class="row">
+<div class="ticker">RCAT</div>
+<div class="price">$9.10</div>
+</div>
+<div class="tags">Defense • Drone Tech</div>
+<div class="score">Momentum Score: 85/100</div>
+</div>
+
+<div class="card" data-ticker="AVAH healthcare hospital services">
+<div class="row">
+<div class="ticker">AVAH</div>
+<div class="price">$7.80</div>
+</div>
+<div class="tags">Healthcare • Rehab Services</div>
+<div class="score">Momentum Score: 71/100</div>
+</div>
+
+<div class="card" data-ticker="CNTB biotech low float microcap">
+<div class="row">
+<div class="ticker">CNTB</div>
+<div class="price">$2.10</div>
+</div>
+<div class="tags">Biotech • Low Float</div>
+<div class="score">Momentum Score: 88/100</div>
+</div>
+
+<div class="card" data-ticker="MBLY AI autonomous driving intel">
+<div class="row">
+<div class="ticker">MBLY</div>
+<div class="price">$8.40</div>
+</div>
+<div class="tags">AI • Autonomous Driving</div>
+<div class="score">Momentum Score: 76/100</div>
+</div>
+
+<div class="card" data-ticker="CLF steel materials industrial">
+<div class="row">
+<div class="ticker">CLF</div>
+<div class="price">$9.60</div>
+</div>
+<div class="tags">Steel • Industrial Metals</div>
+<div class="score">Momentum Score: 69/100</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// FILTER
+document.getElementById("search").addEventListener("input", function() {
+    let value = this.value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+
+    for (let c of cards) {
+        let text = c.getAttribute("data-ticker");
+        if (text.toLowerCase().includes(value)) {
+            c.style.display = "block";
+        } else {
+            c.style.display = "none";
+        }
+    }
+});
+
+// COPY VISIBLE
+function copyVisible() {
+    let cards = document.getElementsByClassName("card");
+    let output = "";
+
+    for (let c of cards) {
+        if (c.style.display !== "none") {
+            output += c.querySelector(".ticker").innerText + " ";
+        }
+    }
+
+    navigator.clipboard.writeText(output.trim());
+    alert("Visible tickers copied to clipboard");
+}
+</script>
+
+</body>
+</html>
